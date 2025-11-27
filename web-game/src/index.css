@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #05100e;
+  /* Dark Forest Green */
+  --grid-color: #2e4a3d;
+  --magic-gold: #d4af37;
+  --magic-glow: #e2d1f0;
+  /* Patronus-like glow */
+  --danger-red: #8a0e0e;
+  --text-color: #e0e0e0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow: hidden;
+  user-select: none;
+  background-image: radial-gradient(circle at 50% 50%, #0a1f18 0%, #000000 100%);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.game-header {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin: 0 0 20px 0;
+  letter-spacing: 3px;
+  color: var(--magic-gold);
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(to right, transparent, var(--magic-gold), transparent) 1;
+}
+
+.neon-text {
+  color: #b0c4de;
+  /* Silvery blue */
+  text-shadow: 0 0 10px #b0c4de;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(10, 30, 20, 0.6);
+  padding: 15px;
+  border-radius: 4px;
+  border: 1px solid var(--magic-gold);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label {
+  font-size: 0.7rem;
+  color: #a0b0a0;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--magic-gold);
+}
+
+/* Game Area */
+.game-area {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 60vh;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-perspective-container {
+  width: 100%;
+  height: 100%;
+  transform: rotateX(45deg);
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(10, 40, 30, 0.4) 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 4px double var(--grid-color);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+.game-grid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.grid-row {
+  display: flex;
+  flex: 1;
+  border-bottom: 1px solid rgba(46, 74, 61, 0.3);
+}
+
+.grid-cell {
+  flex: 1;
+  border-right: 1px solid rgba(46, 74, 61, 0.3);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-cell:last-child {
+  border-right: none;
+}
+
+.track-floor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(13, 26, 20, 0.4);
+  /* Dark mossy floor */
+}
+
+/* Obstacles & Player */
+.obstacle,
+.player {
+  font-size: 2.2rem;
+  z-index: 10;
+  transform: rotateX(-45deg) translateY(-10px);
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.8));
+}
+
+.player {
+  font-size: 2.8rem;
+  transition: transform 0.1s;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+  /* Magical aura */
+}
+
+.player.jumping {
+  transform: rotateX(-45deg) translateY(-50px) scale(1.1);
+  filter: drop-shadow(0 30px 15px rgba(0, 0, 0, 0.6));
+}
+
+.rock {
+  /* Spider styling if needed, mainly emoji */
+  filter: drop-shadow(0 2px 5px #000);
+}
+
+.pit {
+  opacity: 0.9;
+  transform: rotateX(-45deg) scale(0.9);
+  filter: blur(0.5px);
+  /* Dementor effect */
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  border-radius: 4px;
+}
+
+.modal {
+  background: #0f1a15;
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+  border: 2px solid var(--magic-gold);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.modal h2 {
+  margin-top: 0;
+  color: var(--danger-red);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+.start-btn {
+  background: linear-gradient(to bottom, #d4af37, #a6841c);
+  border: 1px solid #fff;
+  padding: 12px 35px;
+  border-radius: 2px;
+  color: #1a1a1a;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Footer Controls */
+.controls-hint {
+  display: flex;
+  gap: 20px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.key-hint span {
+  background: #1a2a20;
+  padding: 4px 8px;
+  border: 1px solid #444;
+  border-radius: 2px;
+  color: var(--magic-gold);
+  font-size: 0.8rem;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+  display: none;
+  width: 100%;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.mobile-controls button {
+  flex: 1;
+  padding: 20px;
+  background: rgba(20, 40, 30, 0.8);
+  border: 1px solid var(--grid-color);
+  border-radius: 4px;
+  color: var(--magic-gold);
+  font-size: 1.5rem;
+  touch-action: manipulation;
+}
+
+.mobile-controls .jump-btn {
+  flex: 2;
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--magic-gold);
+}
+
+@media (max-width: 600px) {
+  .controls-hint {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .game-area {
+    height: 50vh;
+  }
+}
